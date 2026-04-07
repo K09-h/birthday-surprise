@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Minee wifeyy 🌙</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{height:100vh;display:flex;justify-content:center;align-items:center;flex-direction: column;overflow:hidden;color:white;background: #111;}
+
+/* Gradient background */
+body::before {
+  content:""; position:fixed;top:0;left:0;width:100%;height:100%;
+  background: linear-gradient(270deg, #ff6f91, #6fb1fc, #ffde6f, #a2ff6f);
+  background-size: 800% 800%; z-index:-3;
+  animation: gradientShift 20s ease infinite; pointer-events:none;
+}
+@keyframes gradientShift {0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+
+/* Glossy overlay */
+body::after {
+  content:""; position:fixed; top:0; left:0; width:100%; height:100%;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.15), transparent 70%);
+  z-index:-2; opacity:0.6; animation: glossMove 12s linear infinite; mix-blend-mode: overlay;
+  pointer-events:none;
+}
+@keyframes glossMove{0%{transform:translateX(-50%) translateY(-50%) rotate(0deg);}50%{transform:translateX(50%) translateY(50%) rotate(180deg);}100%{transform:translateX(-50%) translateY(-50%) rotate(360deg);}}
+
+/* Background images */
+.bg-grid{position:fixed;width:100%;height:100%;display:flex;z-index:-2;}
+.bg-img{width:33.33%;height:100%;object-fit:cover;transition:opacity 0.8s ease-in-out; position:relative;}
+.bg-img::after {content:"";position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;background:linear-gradient(120deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 60%);z-index:1;opacity:0.5;transform:translateY(-50%) rotate(-20deg);}
+
+/* Overlay */
+.overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.4);z-index:-1;pointer-events:none;}
+
+/* Front page */
+.container{ text-align:center; z-index:10; position:relative; padding:20px;}
+h1{font-size:3rem;text-shadow:2px 2px 10px rgba(0,0,0,0.5);animation:beat 1.5s infinite;}
+@keyframes beat{0%,100%{transform:scale(1);}50%{transform:scale(1.05);}}
+.container p{margin:5px 0;font-size:1.2rem;letter-spacing:1px;}
+.btn{margin-top:25px;padding:15px 35px;border:none;border-radius:30px;background:#ff6f91;color:white;font-size:1.1rem;font-weight:600;cursor:pointer;transition:0.3s;box-shadow:0 4px 15px rgba(255,111,145,0.4);}
+.btn:hover{background:#ff3f6c;transform:scale(1.1);box-shadow:0 6px 20px rgba(255,63,108,0.6);}
+
+/* Surprise page */
+.surprise{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  background: linear-gradient(to bottom,#05051a,#1a1a3d);
+  display:flex;justify-content:center;align-items:center;flex-direction:column;text-align:center;
+  opacity:0;visibility:hidden;transition:0.6s ease;z-index:999;overflow:hidden;
+}
+.surprise.active{opacity:1;visibility:visible;}
+
+/* Moon */
+.moon{
+  position:absolute;top:50px; left:50px;width:100px;height:100px;
+  background: radial-gradient(circle at 30% 30%, #ffffff, #fdfcf7 40%, #e1e1e1 100%);
+  border-radius:50%;box-shadow:0 0 40px rgba(253, 252, 247, 0.6);
+  z-index:1;animation:moonGlow 3s infinite alternate ease-in-out, moonFloat 5s infinite alternate ease-in-out;
+}
+@keyframes moonGlow{0%{opacity:0.7; transform:scale(1);}100%{opacity:1; transform:scale(1.05);}}
+@keyframes moonFloat{from{transform:translateY(0);} to{transform:translateY(15px);}}
+
+/* Letter */
+#letter{
+  max-width:90%; width:500px; min-height:200px; line-height:1.8; white-space:pre-line;
+  background: rgba(255,255,255,0.05); backdrop-filter: blur(10px);
+  padding:30px; border-radius:25px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.5);
+  font-size:1.1rem; color:#e0e7ff;
+  margin-top:20px; border:1px solid rgba(255,255,255,0.1);
+  position:relative; z-index:10; overflow-y:auto;
+}
+
+/* Final text */
+#finalText{
+  font-size:2.5rem; font-weight:700; color:#ff6f91;
+  text-shadow:0 0 15px rgba(255,111,145,0.7); position:relative; z-index:10; margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg-grid">
+  <img src="image1.jpg" class="bg-img" id="img1">
+  <img src="image2.jpg" class="bg-img" id="img2">
+  <img src="image3.jpg" class="bg-img" id="img3">
+</div>
+
+<div class="overlay"></div>
+
+<div class="container"> 
+  <h1>Happy Birthday ❤️</h1>
+  <p>To the love of my life 💕</p>
+  <p>Mineeee Wifeyyy 🥰😚🥹</p>
+  <button class="btn" onclick="goToCake()">Click for Surprise 🎁</button>
+</div>
+
+<div class="surprise" id="surpriseBox">
+  <div class="moon"></div>
+  <div id="letter"></div>
+  <div id="finalText">I LOVE YOU FOREVER ❤️</div>
+  <button class="btn" onclick="hideSurprise()">Close</button>
+</div>
+
+<script>
+
+// Go to cake page
+function goToCake(){
+  window.location.href = "cake.html";
+}
+
+// Auto open after cake
+window.onload = () => {
+  if(localStorage.getItem("openSurprise") === "true"){
+    showSurprise();
+    localStorage.removeItem("openSurprise");
+  }
+};
+
+// Typing text
+const text=`My dearest love 💖
+Every single day with you feels like a dream I never want to wake up from 🥹🫂🥰.
+You are my home, my peace, and my greatest adventure💘❣️😚.
+On your special day, I just want to remind you how incredibly loved you are.
+I'm the luckiest person to have u in my life meraaa bachhhaaa 😘😘❣️💖.
+Happy Birthday,Mineee Wifey! 🎂✨😘🥰
+Muahhhhhhhhhh👄👄🫂Muahhhhhhhhh 👄❣️😚Muahhhhhhhhhh 👄💘🥰Muahhhhhhhhhhhh 👄💘😚
+Muahhhhhhhhhhh 🥰🥰🫂`;
+let idx=0,isTyping=false;
+
+function typeLetter(){
+  if(idx<text.length){
+    document.getElementById("letter").innerHTML+=text.charAt(idx);
+    idx++;
+    setTimeout(typeLetter,50);
+  } else {
+    isTyping=false;
+  }
+}
+
+function showSurprise(){
+  const s=document.getElementById("surpriseBox");
+  s.classList.add("active");
+  document.getElementById("letter").innerHTML="";
+  idx=0;
+  if(!isTyping){
+    isTyping=true;
+    setTimeout(typeLetter,500);
+  }
+}
+
+function hideSurprise(){
+  document.getElementById("surpriseBox").classList.remove("active");
+}
+
+/* ===== FIXED SLIDESHOW ===== */
+window.addEventListener("load", () => {
+
+  const imgSets=[
+    ['image1.jpg','image4.jpg','image7.jpg'],
+    ['image2.jpg','image5.jpg','image8.jpg'],
+    ['image3.jpg','image6.jpg','image9.jpg']
+  ];
+
+  const imgElements=[
+    document.getElementById('img1'),
+    document.getElementById('img2'),
+    document.getElementById('img3')
+  ];
+
+  let currentIndices=[0,0,0];
+
+  imgElements.forEach((img,frameIndex)=>{
+    setInterval(()=>{
+      img.style.opacity='0';
+
+      setTimeout(()=>{
+        currentIndices[frameIndex]=(currentIndices[frameIndex]+1)%imgSets[frameIndex].length;
+        img.src=imgSets[frameIndex][currentIndices[frameIndex]];
+        img.style.opacity='1';
+      },400);
+
+    },4000+Math.random()*2000);
+  });
+
+});
+
+</script>
+
+</body>
+</html>
